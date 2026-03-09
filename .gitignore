@@ -1,0 +1,58 @@
+# Dependências
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build
+dist/
+build/
+out/
+
+# Arquivos de ambiente
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# TypeScript
+*.tsbuildinfo
+
+# Cache
+.cache/
+.tmp/
+
+# Coverage de testes
+coverage/
+
+# Banco de dados local
+*.sqlite
+*.db
+
+# Arquivos temporários
+temp/
+tmp/
+
+# Uploads
+uploads/
+
+# Arquivos de lock (opcional ignorar se usar controle de versão deles)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml

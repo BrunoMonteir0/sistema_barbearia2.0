@@ -1,0 +1,109 @@
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    background-image: url('https://picsum.photos/seed/cyber-barber/1920/1080');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, var(--bg-dark) 0%, transparent 100%);
+    z-index: 1;
+}
+
+.heroContainer {
+    position: relative;
+    z-index: 2;
+}
+
+.content {
+    max-width: 900px;
+}
+
+.title {
+    font-family: var(--f-display);
+    font-size: 8rem;
+    line-height: 0.85;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.highlight {
+    color: var(--primary);
+    -webkit-text-stroke: 1px var(--primary);
+    -webkit-text-fill-color: transparent;
+}
+
+.description {
+    font-family: var(--f-mono);
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 4rem;
+    max-width: 500px;
+    line-height: 1.8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.actions {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.primaryBtn,
+.secondaryBtn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 3rem;
+    font-family: var(--f-mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 1rem;
+}
+
+.primaryBtn {
+    background-color: var(--primary);
+    color: var(--bg-dark);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+}
+
+.primaryBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(6, 182, 212, 0.5);
+}
+
+.secondaryBtn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--line);
+}
+
+.secondaryBtn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+    transform: scale(1.05);
+}
+
+@media (max-width: 1024px) {
+    .title {
+        font-size: 5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 3.5rem;
+    }
+}

@@ -1,0 +1,1535 @@
+.adminContainer {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--bg-glass);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 50;
+    backdrop-filter: blur(10px);
+}
+
+.sidebarOpen {
+    width: 280px;
+}
+
+.sidebarClosed {
+    width: 80px;
+}
+
+.sidebarHeader {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    height: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logoIcon {
+    color: var(--primary);
+}
+
+.logoText {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.sidebarToggle {
+    color: var(--text-muted);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebarToggle:hover {
+    background-color: var(--line);
+    color: var(--text-main);
+}
+
+.nav {
+    flex: 1;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.75rem;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    width: 100%;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.navItem:hover {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--primary);
+    border-color: rgba(6, 182, 212, 0.2);
+}
+
+.navItemActive {
+    background-color: var(--primary);
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.sidebarFooter {
+    padding: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.logoutBtn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.75rem;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    width: 100%;
+    font-weight: 600;
+}
+
+.logoutBtn:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* Main Content */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+}
+
+.header {
+    height: 80px;
+    background-color: var(--bg-glass);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    z-index: 40;
+    backdrop-filter: blur(10px);
+}
+
+.viewTitle {
+    font-family: var(--f-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--text-main);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.iconBtn {
+    color: var(--text-muted);
+    padding: 0.625rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iconBtn:hover {
+    background-color: var(--line);
+    color: var(--text-main);
+    border-color: var(--primary);
+}
+
+.logoutHeaderBtn {
+    color: #ef4444;
+    padding: 0.625rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(239, 68, 68, 0.05);
+}
+
+.logoutHeaderBtn:hover {
+    background-color: #ef4444;
+    color: white;
+    border-color: #ef4444;
+}
+
+.userProfile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.content {
+    flex: 1;
+    padding: 2.5rem;
+    overflow-y: auto;
+}
+
+.viewWrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Dashboard View */
+.dashboardGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.statsRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.statCard {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--line);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.statCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.statInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.statValue {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.statIcon {
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--primary);
+}
+
+.dashboardMain {
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    gap: 2rem;
+}
+
+@media (max-width: 1200px) {
+    .dashboardMain {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background-color: var(--bg-card);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    border: 1px solid var(--line);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    color: var(--primary);
+}
+
+.cardHeader h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.appointmentItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    background-color: var(--bg-dark);
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    margin-bottom: 1rem;
+}
+
+.aptInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.aptName {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.aptService {
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.aptTime {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.aptBadge {
+    font-size: 0.75rem;
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--primary);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    width: fit-content;
+    margin-top: 0.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.aptPhoneBtn {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.75rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.aptPhoneBtn:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+.summaryItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    background-color: var(--bg-dark);
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--primary);
+}
+
+.summaryValue {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+/* Appointments View */
+.filtersBar {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--line);
+}
+
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filterGroup label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.filterGroup select {
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-weight: 500;
+    outline: none;
+}
+
+.filterGroup select:focus {
+    border-color: var(--primary);
+}
+
+.resultsCount {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding-bottom: 1rem;
+    font-weight: 600;
+}
+
+.aptCard {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 1.25rem;
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr 1fr 220px;
+    align-items: center;
+    gap: 2.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+}
+
+.aptCard:hover {
+    border-color: var(--primary);
+}
+
+@media (max-width: 1100px) {
+    .aptCard {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .aptCard {
+        grid-template-columns: 1fr;
+    }
+}
+
+.aptTimeSection {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.aptIcon {
+    color: var(--primary);
+    background-color: rgba(6, 182, 212, 0.1);
+    padding: 0.75rem;
+    border-radius: 1rem;
+    box-sizing: content-box;
+}
+
+.aptHour {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--text-main);
+}
+
+.aptDate {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.aptLabel {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.aptValue {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.aptSubValue {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.aptPrice {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.aptStatusBadge {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--primary);
+    padding: 0.375rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.aptActions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.confirmBtn {
+    background-color: #10b981;
+    color: white;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex: 1;
+}
+
+.cancelBtn {
+    background-color: #ef4444;
+    color: white;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex: 1;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.pagination button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--bg-card);
+    border-radius: 0.75rem;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    color: var(--text-main);
+    transition: all 0.2s;
+}
+
+.pagination button:not(:disabled):hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.pagination button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Customers View */
+.viewHeaderActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.searchBox {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--bg-card);
+    padding: 0.875rem 1.5rem;
+    border-radius: 1rem;
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid var(--line);
+}
+
+.searchBox input {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    width: 100%;
+    font-size: 1rem;
+    outline: none;
+}
+
+.primaryBtn {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.875rem 2rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    transition: all 0.2s;
+}
+
+.primaryBtn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.tableContainer {
+    background-color: var(--bg-card);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--line);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.table th {
+    text-align: left;
+    padding: 1.5rem;
+    background-color: var(--bg-dark);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--line);
+}
+
+.table td {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+}
+
+.clientCell {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.iconText {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.servicesBadge {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--primary);
+    padding: 0.375rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    font-weight: 700;
+}
+
+.tableActions {
+    display: flex;
+    gap: 1rem;
+}
+
+.editBtn,
+.deleteBtn {
+    padding: 0.625rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    border: 1px solid var(--line);
+}
+
+.editBtn {
+    color: #3b82f6;
+}
+
+.editBtn:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+    border-color: #3b82f6;
+}
+
+.deleteBtn {
+    color: #ef4444;
+}
+
+.deleteBtn:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+}
+
+/* Services View */
+.servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2rem;
+}
+
+.serviceCard {
+    background-color: var(--bg-card);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--line);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.serviceCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.serviceImg {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.serviceInfo {
+    padding: 2rem;
+}
+
+.serviceName {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--text-main);
+}
+
+.serviceDesc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.serviceMeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.serviceMeta span {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.servicePrice {
+    color: var(--primary) !important;
+    font-weight: 800;
+    font-size: 1.25rem !important;
+}
+
+.serviceActions {
+    display: flex;
+    gap: 1rem;
+}
+
+.deactivateBtn {
+    flex: 1;
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    transition: all 0.2s;
+}
+
+.deactivateBtn:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+.activateBtn {
+    flex: 1;
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    transition: all 0.2s;
+}
+
+.activateBtn:hover {
+    background-color: #10b981;
+    color: white;
+}
+
+/* Financial View */
+.finCard {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.finLabel {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.finValue {
+    font-size: 2.25rem;
+    font-weight: 900;
+}
+
+.finIcon {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    padding: 0.75rem;
+    border-radius: 50%;
+}
+
+.transactionsCard {
+    background-color: var(--bg-card);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    border: 1px solid var(--line);
+}
+
+.cardTitle {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+}
+
+.transactionList {
+    display: flex;
+    flex-direction: column;
+}
+
+.transactionItem {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.transactionItem:last-child {
+    border-bottom: none;
+}
+
+.tIcon {
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+}
+
+.tIn {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.tOut {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.tInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.tTitle {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.tDate {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.tValue {
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.vIn {
+    color: #10b981;
+}
+
+.vOut {
+    color: #ef4444;
+}
+
+/* Employees View */
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.cardFull {
+    background-color: var(--bg-card);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.avatarSmall {
+    width: 40px;
+    height: 40px;
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: #64748b;
+    text-align: center;
+}
+
+.horariosBtn {
+    background-color: #ef4444;
+    color: white;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.editBtnSmall {
+    background-color: #0f172a;
+    color: white;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Users View */
+.usersView {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.roleGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+
+.roleCard {
+    background-color: var(--bg-dark);
+    padding: 2rem;
+    border-radius: 1.25rem;
+    border: 2px solid var(--line);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.roleCard:hover {
+    background-color: var(--bg-card);
+    transform: translateY(-4px);
+}
+
+.roleHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    color: var(--primary);
+}
+
+.roleHeader h4 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.roleCard p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.saveBtn {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    margin-top: 1rem;
+    width: fit-content;
+}
+
+.userList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.userItem {
+    background-color: var(--bg-dark);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.userMeta {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.userMeta strong {
+    color: var(--primary);
+}
+
+/* Settings View */
+.settingsView {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.settingsForm {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.formRow {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.formGroup {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.formGroup label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.formGroup input,
+.formGroup select {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.formGroup input:focus {
+    border-color: var(--primary);
+}
+
+.imageSettings {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.previewImg {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 1.25rem;
+    border: 1px solid var(--line);
+    margin: 1rem 0;
+}
+
+.removeBtn {
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Reports View */
+.reportsView {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.viewHeader {
+    margin-bottom: 1rem;
+}
+
+.viewDescription {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.tableCard {
+    background-color: var(--bg-card);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.tableHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.downloadBtn {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    padding: 0.875rem 1.5rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    transition: all 0.2s;
+}
+
+.downloadBtn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-color: rgba(6, 182, 212, 0.05);
+}
+
+.paginationBtns {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .header {
+        padding: 0 1.5rem;
+    }
+
+    .content {
+        padding: 1.5rem;
+    }
+
+    .viewTitle {
+        font-size: 1.25rem;
+    }
+
+    .sidebarOpen {
+        width: 100%;
+        position: fixed;
+        height: 100%;
+    }
+}
+
+.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    background-color: var(--bg-card);
+    border-radius: 1rem;
+}
+
+/* Modal Styles */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modalContent {
+    background-color: var(--bg-card);
+    border-radius: 1.5rem;
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modalHeader {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-dark);
+}
+
+.modalHeader h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.closeModalBtn {
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+.closeModalBtn:hover {
+    color: var(--primary);
+}
+
+.modalBody {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modalFooter {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 1rem;
+    background-color: var(--bg-dark);
+}
+
+.cancelBtnModal {
+    flex: 1;
+    padding: 0.875rem;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    color: var(--text-main);
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.cancelBtnModal:hover {
+    background-color: var(--line);
+}
+
+.saveBtnModal {
+    flex: 1;
+    padding: 0.875rem;
+    border-radius: 1rem;
+    background-color: #ef4444;
+    color: white;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.saveBtnModal:hover {
+    background-color: #dc2626;
+}
+
+.scheduleGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.timeSlot {
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.timeSlot:hover {
+    border-color: var(--primary);
+}
+
+.timeSlotSelected {
+    background-color: #ef4444;
+    color: white;
+    border-color: #ef4444;
+}
+
+.dayTabs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.dayTab {
+    padding: 0.6rem 1.25rem;
+    border-radius: 1rem;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--line);
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.dayTabActive {
+    background-color: #ef4444;
+    color: white;
+    border-color: #ef4444;
+}
+
+.scheduleActions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.actionBtnSmall {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--line);
+    color: var(--text-main);
+}
+
+.actionBtnSmall:hover {
+    background-color: var(--line);
+}
+
+.copyGroup {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.copySelect {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-size: 0.85rem;
+}
+
+.copyBtn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.avatarSmallImg {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatarEdit {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 2px dashed var(--line);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    overflow: hidden;
+}
+
+.avatarEdit img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chooseImgBtn {
+    background-color: #ef4444;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    margin: 0 auto;
+    display: block;
+}
+
+.servicePreviewImg {
+    width: 100px;
+    height: 100px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+    margin-top: 0.5rem;
+}
+
+.blueBtn {
+    background-color: #2563eb !important;
+}
+
+.blueBtn:hover {
+    background-color: #1d4ed8 !important;
+}
+
+.roleCardAdmin {
+    border-color: var(--primary) !important;
+    background-color: rgba(6, 182, 212, 0.05);
+}
+
+.roleCardEmployee {
+    border-color: var(--primary) !important;
+    background-color: rgba(6, 182, 212, 0.05);
+}
+
+.roleCardClient {
+    border-color: #10b981 !important;
+    background-color: rgba(16, 185, 129, 0.05);
+}
+
+.roleCardClient .roleHeader {
+    color: #10b981;
+}
+
+.roleCard {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.roleCard:hover {
+    border-color: var(--primary);
+}
